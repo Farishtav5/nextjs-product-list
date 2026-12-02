@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: false,
+  partialPrefetching: false, //  if true, it prefetches the static part ahead of time, so navigating to it shows the layout instantly and the dynamic parts later
   turbopack: {
     rules: {
       "*.css": {
