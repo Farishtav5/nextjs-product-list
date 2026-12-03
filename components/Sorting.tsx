@@ -18,7 +18,6 @@ const Sorting = () => {
         params.set('skip', '0');
 
         router.push(`/products?${params.toString()}`)
-        // router.push(`/products?sortBy=${type}&order=${order}&skip=0&limit=20`);
     }
     return (
         <>

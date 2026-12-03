@@ -1,3 +1,5 @@
+import { API_ENDPOINTS } from "@/utils/constants/api"
+
 interface ProductDetailsProps {
     params: Promise<{
         id: number
@@ -5,7 +7,7 @@ interface ProductDetailsProps {
 }
 
 const fetchProductDetails = async (id: number) => {
-    const response = await fetch(`https://dummyjson.com/products/${id}`);
+    const response = await fetch(`${API_ENDPOINTS.PRODUCTS}/${id}`);
     if (!response.ok) {
         throw new Error("Failed to fetch");
     } 

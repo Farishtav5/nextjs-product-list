@@ -15,3 +15,5 @@ Next.js decides it automatically for each route during next build what to genera
 If the page renders using only information available at build time, the HTML is saved and served to everyone. That's SSG.
 If the page needs information that only exists when a real request arrives, it can't be prerendered. Next.js marks it to render on the server for each request. That's SSR (dynamic).
 In case of [...slug] & [id], bcz these are dynamic, it can't produce the HTML ahead of time. It renders when a request comes in, so it's SSR.
+
+# When your Server Component page receives updated search parameters, it can fetch new data and return an updated UI. Its Client Components can also re-render, but they don't necessarily remount or lose their state.

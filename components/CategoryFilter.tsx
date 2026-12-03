@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { API_ENDPOINTS } from '@/utils/constants/api';
 
-const CATEGORIES_URL = 'https://dummyjson.com/products/category-list';
 
 const CategoryFilter = () => {
   const [categories, setCategories] = useState<string[]>([]);
@@ -14,7 +14,7 @@ const CategoryFilter = () => {
 
   useEffect(() => {
     const getCategories = async () => {
-      const response = await fetch(CATEGORIES_URL);
+      const response = await fetch(API_ENDPOINTS.PRODUCT_CATEGORIES);
 
       if (!response.ok) {
         throw new Error('Failed to fetch categories');

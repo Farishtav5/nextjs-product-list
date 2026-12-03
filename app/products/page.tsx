@@ -4,15 +4,14 @@ import Link from "next/link"
 import Sorting from "@/components/Sorting";
 import CategoryFilter from "@/components/CategoryFilter";
 import ClearFilters from "@/components/ClearFilter";
-
-const PRODUCTS_URL = "https://dummyjson.com/products";
+import { API_ENDPOINTS } from "@/utils/constants/api";
 
 
 const getProductList = async (limit: number, skip: number, sortBy: string, order: string, category?: string): Promise<PRODUCTS> => {
     // To make the endpoint category-specific
     const endpoint = category
-        ? `${PRODUCTS_URL}/category/${encodeURIComponent(category)}`
-        : PRODUCTS_URL;
+        ? `${API_ENDPOINTS.PRODUCTS}/category/${encodeURIComponent(category)}`
+        : API_ENDPOINTS.PRODUCTS;
 
     const query = new URLSearchParams({
         limit: String(limit),
@@ -28,10 +27,9 @@ const getProductList = async (limit: number, skip: number, sortBy: string, order
     return response.json();
 }
 
-// useSearchParams() is a Client Component hook
+// useSearchParams() is a Client Component hook can't be used in SSR
 // that's why using searchParams prop
 const Products = async ({ searchParams }: PRODUCTS_PAGE_PROPS) => {
-    // const [products, setProducts] = useState([]);
     const params = await searchParams;
     const limit = Number(params.limit ?? 20);
     const skip = Number(params.skip ?? 0);
@@ -51,7 +49,7 @@ const Products = async ({ searchParams }: PRODUCTS_PAGE_PROPS) => {
             </div>
 
             {data.products.map(product => {
-                return <Link href={`/products/${product.id}`} className="pb-1 text-sm flex" key={product.id}>ID: {product.id} Title: {product.title} : ${product.price}</Link>
+                return <Link href={`/products/${product.id}`} className="pb-1 text-sm flex w-fit" key={product.id}>ID: {product.id} Title: {product.title} : ${product.price}</Link>
             })
             }
 
